@@ -3,69 +3,475 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
+  <title>Carter — Software &amp; Web Developer Portfolio</title>
   <style>
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
-      max-width: 720px;
-      margin: 3rem auto;
-      padding: 0 1.5rem;
-      color: #222;
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
     }
-    header { border-bottom: 1px solid #eaeaea; padding-bottom: 1.5rem; margin-bottom: 2rem; }
-    h1 { margin: 0 0 0.25rem 0; font-size: 2rem; }
-    .subtitle { color: #555; margin: 0 0 1rem 0; }
-    .links a { margin-right: 1rem; color: #0366d6; text-decoration: none; font-weight: 500; }
-    h2 { font-size: 1.25rem; margin-top: 2rem; border-bottom: 1px solid #f0f0f0; padding-bottom: 0.4rem; }
-    .item { margin-bottom: 1.25rem; }
-    .item-header { display: flex; justify-content: space-between; font-weight: 600; }
-    .meta { color: #666; font-size: 0.9rem; font-weight: normal; }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Header & Nav */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin: 0.35rem 0 1.25rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      background: var(--bg);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      color: #ffffff;
+    }
+
+    nav {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    h2 {
+      font-size: 1.4rem;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+      letter-spacing: -0.01em;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+
+    /* About & Favorites */
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .fav-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+    }
+
+    .fav-box h3 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .fav-box p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Focus Areas */
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .focus-card h3 {
+      margin: 0 0 0.5rem;
+      font-size: 1.1rem;
+      color: var(--text-main);
+    }
+
+    .focus-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Projects */
+    .project-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .project-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .project-links a:hover {
+      text-decoration: underline;
+    }
+
+    .project-card p {
+      margin: 0 0 0.85rem;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 1rem;
+    }
+
+    .tag {
+      font-size: 0.8rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+    }
+
+    /* Skills */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .skills-card h3 {
+      margin: 0 0 0.85rem;
+      font-size: 1.1rem;
+    }
+
+    .skills-card ul {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .skills-card li {
+      margin-bottom: 0.55rem;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 1.5rem;
+      }
+      h1 {
+        font-size: 1.85rem;
+      }
+      .focus-grid, .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Your Name</h1>
-    <p class="subtitle">Job Title / Specialty — Location</p>
-    <div class="links">
-      <a href="mailto:you@example.com">Email</a>
-      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-      <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
-    </div>
-  </header>
-
-  <section>
-    <h2>About</h2>
-    <p>Two to three concise sentences summarizing your background, core skills, and the type of work you do best.</p>
-  </section>
-
-  <section>
-    <h2>Selected Work</h2>
-    <div class="item">
-      <div class="item-header">
-        <span>Project Name One</span>
-        <span class="meta"><a href="https://github.com/yourusername/project">Code</a> · <a href="#">Live Demo</a></span>
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Hi, I'm Carter</h1>
+          <p class="subtitle">Computer Systems Technology Student · Saskatchewan Polytechnic</p>
+        </div>
+        <div class="social-links">
+          <!-- Replace # with your actual links -->
+          <a href="mailto:your.email@example.com" class="btn btn-primary">Email Me</a>
+          <a href="https://github.com/yourusername" target="_blank" rel="noopener" class="btn">GitHub</a>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener" class="btn">LinkedIn</a>
+        </div>
       </div>
-      <p>Brief description of what the project solves, the tools used, and the measurable outcome.</p>
-    </div>
-    <div class="item">
-      <div class="item-header">
-        <span>Project Name Two</span>
-        <span class="meta"><a href="https://github.com/yourusername/project">Code</a></span>
-      </div>
-      <p>Brief description of your second key project or case study.</p>
-    </div>
-  </section>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#focus">Focus Areas</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+      </nav>
+    </header>
 
-  <section>
-    <h2>Experience</h2>
-    <div class="item">
-      <div class="item-header">
-        <span>Role Title — Company Name</span>
-        <span class="meta">2024 – Present</span>
+    <!-- ABOUT ME -->
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="card">
+        <p>
+          I am a second-year student in the <strong>Computer Systems Technology</strong> program at Saskatchewan Polytechnic. My problem-solving, communication, and programming skills make me a reliable asset to any collaborative team.
+        </p>
+        <p>
+          I chose to pursue a broad career in technology because of the positive impact it has had on my own life. Through games, hardware, and tech communities, I found a sense of connection—and my goal is to build software and experiences that inspire that same feeling in others.
+        </p>
+
+        <div class="favorites-grid">
+          <div class="fav-box">
+            <h3>Favorite Games</h3>
+            <p>Pokémon Mystery Dungeon, Baldur's Gate 3, and Hades</p>
+          </div>
+          <div class="fav-box">
+            <h3>Favorite Book Series</h3>
+            <p>The Stormlight Archive, Eragon, and Infinity Ring</p>
+          </div>
+        </div>
       </div>
-      <p>Key responsibility or achievement in one or two clear sentences.</p>
-    </div>
-  </section>
+    </section>
+
+    <!-- CORE FOCUS AREAS -->
+    <section id="focus">
+      <h2>Core Focus Areas</h2>
+      <div class="focus-grid">
+        <div class="card focus-card">
+          <h3>Full-Stack Web Development</h3>
+          <p>
+            Experienced in both front-end and back-end development using HTML, JavaScript, Next.js, React, Handlebars, Express, and various Node.js modules across collaborative web app projects.
+          </p>
+        </div>
+        <div class="card focus-card">
+          <h3>Security &amp; Systems Administration</h3>
+          <p>
+            Hands-on lab experience with Microsoft administrative services including Entra and Azure, alongside tools like Jira. Studied core security practices and actively stay current on well-known attack vectors.
+          </p>
+        </div>
+        <div class="card focus-card">
+          <h3>Software Development</h3>
+          <p>
+            Proficient in Java, C#, and Python, honed by building small-scale applications aimed at personal automation, workflow efficiency, and object-oriented problem solving.
+          </p>
+        </div>
+        <div class="card focus-card">
+          <h3>Game Design</h3>
+          <p>
+            Active participant in local game jams and community discussions around game mechanics and player experience, with hands-on development familiarity in Unity and Godot.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <h2>Projects</h2>
+
+      <!-- Project 1 -->
+      <div class="card project-card">
+        <div class="project-header">
+          <div>
+            <h3 class="project-title">SCSCBN Nurse Evaluation Portal</h3>
+          </div>
+          <span class="badge">Ongoing</span>
+        </div>
+        <p>
+          A full-stack web application built for Nursing students at Saskatchewan Polytechnic to conduct peer evaluations during clinical assessments. My primary responsibilities include building the student portal for reviewing past assessment results and designing the interactive layout where evaluations take place.
+        </p>
+        <p>
+          As my most technically demanding project to date, this application solidified my full-stack architecture skills—particularly around maintaining consistent database schemas across a team while keeping UI design unified.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">Next.js</span>
+          <span class="tag">TypeScript</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Supabase</span>
+          <span class="tag">Ant Design</span>
+          <span class="tag">Flowbite</span>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="card project-card">
+        <div class="project-header">
+          <h3 class="project-title">Games Hub</h3>
+          <span class="badge">Team Web App · 7 Weeks</span>
+        </div>
+        <p>
+          A collaborative web application created by an 8-person team serving as a central hub for browser-based dice games. I designed and built the main home screen alongside an interactive playable version of the dice game <em>Pig</em>.
+        </p>
+        <p>
+          Working simultaneously across overlapping front-end components taught me how to navigate code dependencies, communicate clearly around blockers, and support teammates through shared debugging.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">HTML</span>
+          <span class="tag">CSS</span>
+          <span class="tag">Bootstrap</span>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="card project-card">
+        <div class="project-header">
+          <h3 class="project-title">Flip Knights</h3>
+          <div class="project-links">
+            <!-- Replace # with your itch.io link -->
+            <a href="#" target="_blank" rel="noopener">Play on itch.io &rarr;</a>
+          </div>
+        </div>
+        <p>
+          A fast-paced multiplayer battle game built in Unity over a single weekend with a team of four during a local game jam.
+        </p>
+        <p>
+          As my first game jam, this project taught me how to scope features realistically under tight deadlines, collaborate rapidly under pressure, and ship a playable build from scratch.
+        </p>
+        <div class="tech-tags">
+          <span class="tag">Unity</span>
+          <span class="tag">C#</span>
+          <span class="tag">Game Jam</span>
+          <span class="tag">Multiplayer</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Skills &amp; Qualities</h2>
+      <div class="skills-grid">
+        <div class="card skills-card">
+          <h3>Technical Abilities</h3>
+          <ul>
+            <li><strong>Core Languages:</strong> Java, JavaScript, SQL, Python, and C#</li>
+            <li><strong>Additional Experience:</strong> PostgreSQL, C++, and HTML</li>
+            <li><strong>Tools &amp; Platforms:</strong> Unity, Supabase, Microsoft Visual Studio, Excel, and Access</li>
+            <li><strong>Concepts:</strong> Object-Oriented Programming (OOP) and foundational software testing practices</li>
+          </ul>
+        </div>
+        <div class="card skills-card">
+          <h3>Personal Qualities</h3>
+          <ul>
+            <li><strong>Continuous Learner:</strong> Driven by curiosity to pick up new programming languages, frameworks, and tools</li>
+            <li><strong>Team Communication:</strong> Experienced in conflict resolution and cross-team coordination on multi-developer web projects</li>
+            <li><strong>Analytical Problem-Solver:</strong> Practiced in breaking down complex bugs while building standalone games and automation tools</li>
+            <li><strong>Creative Mindset:</strong> Brings visual thinking from side hobbies in drawing and 3D modeling</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built by Carter · Hosted on GitHub Pages</p>
+    </footer>
+  </div>
 </body>
 </html>
